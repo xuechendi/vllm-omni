@@ -15,6 +15,7 @@ from torch._dynamo.exc import BackendCompilerFailed
 from vllm_omni.diffusion.data import OmniDiffusionConfig
 from vllm_omni.diffusion.models.qwen_image_21.pipeline_qwen_image_21 import (
     QwenImage21Pipeline,
+    _decoder_compile_enabled,
     get_qwen_image_21_post_process_func,
 )
 
@@ -494,6 +495,26 @@ def test_decode_latents_rebuilds_the_statistics_for_a_new_dtype() -> None:
 
     assert pipeline._latent_stats is not first
     assert pipeline._latent_stats[1].dtype == torch.float64
+
+
+def _fake_platform(*, xpu: bool, inductor: bool = True) -> SimpleNamespace:
+    return SimpleNamespace(is_xpu=lambda: xpu, supports_torch_inductor=lambda: inductor)
+
+
+@pytest.mark.parametrize(
+    ("additional_config", "enforce_eager", "platform", "expected"),
+    [
+        ({"qwen_image_21_compile_vae_decoder": True}, False, _fake_platform(xpu=False), True),
+        ({}, False, _fake_platform(xpu=False), False),
+        ({"qwen_image_21_compile_vae_decoder": "true"}, False, _fake_platform(xpu=False), False),
+        ({"qwen_image_21_compile_vae_decoder": True}, True, _fake_platform(xpu=False), False),
+        ({"qwen_image_21_compile_vae_decoder": True}, False, _fake_platform(xpu=False, inductor=False), False),
+        # XPU keeps the Wan VAE fast path, which is faster than the compiled decoder there.
+        ({"qwen_image_21_compile_vae_decoder": True}, False, _fake_platform(xpu=True), False),
+    ],
+)
+def test_decoder_compile_enabled(additional_config, enforce_eager, platform, expected) -> None:
+    assert _decoder_compile_enabled(additional_config, enforce_eager, platform) is expected
 
 
 @pytest.mark.parametrize(("compile_allowed", "patch_parallel_size"), [(False, 1), (True, 2)])

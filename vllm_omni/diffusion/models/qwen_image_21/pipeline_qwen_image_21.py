@@ -302,6 +302,22 @@ def get_qwen_image_21_post_process_func(
     return post_process_func
 
 
+def _decoder_compile_enabled(additional_config: dict[str, Any], enforce_eager: bool, platform: Any) -> bool:
+    """Whether ``qwen_image_21_compile_vae_decoder`` takes effect on ``platform``.
+
+    On XPU the Wan VAE fast path's Triton kernels are faster than the Inductor-compiled
+    decoder (compiling turns those kernels off), so the option is ignored there.
+    """
+    if additional_config.get("qwen_image_21_compile_vae_decoder") is not True:
+        return False
+    if platform is not None and platform.is_xpu():
+        logger.info(
+            "Qwen-Image-2.1: qwen_image_21_compile_vae_decoder is ignored on XPU; the Wan VAE fast path is faster"
+        )
+        return False
+    return vae_compile_allowed(enforce_eager, platform)
+
+
 class QwenImage21Pipeline(
     nn.Module,
     QwenImage21CFGParallelMixin,
@@ -474,9 +490,9 @@ class QwenImage21Pipeline(
         # on the request path. Eager mode and platforms without Inductor veto it.
         from vllm_omni.platforms import current_omni_platform
 
-        self._decoder_compile_allowed = self.od_config.additional_config.get(
-            "qwen_image_21_compile_vae_decoder"
-        ) is True and vae_compile_allowed(bool(self.od_config.enforce_eager), current_omni_platform)
+        self._decoder_compile_allowed = _decoder_compile_enabled(
+            self.od_config.additional_config, bool(self.od_config.enforce_eager), current_omni_platform
+        )
         self._decoder_compile_attempted = False
         self._decoder_eager_forward: Callable[..., torch.Tensor] | None = None
 
