@@ -1,0 +1,38 @@
+{
+ "image": {
+  "ckpt": {
+   "psnr_vs_input": 15.73
+  },
+  "fp32": {
+   "psnr_vs_input": 15.73,
+   "psnr_vs_ckpt": 69.3,
+   "max_abs_vs_ckpt": 1,
+   "pct_pixels_diff_gt2": 0.0
+  },
+  "bf16": {
+   "psnr_vs_input": 15.73,
+   "psnr_vs_ckpt": 51.99,
+   "max_abs_vs_ckpt": 31,
+   "pct_pixels_diff_gt2": 0.953
+  },
+  "frames_compared": 1
+ },
+ "video": {
+  "ckpt": {
+   "psnr_vs_input": 30.48
+  },
+  "fp32": {
+   "psnr_vs_input": 30.48,
+   "psnr_vs_ckpt": 68.87,
+   "max_abs_vs_ckpt": 1,
+   "pct_pixels_diff_gt2": 0.0
+  },
+  "bf16": {
+   "psnr_vs_input": 30.46,
+   "psnr_vs_ckpt": 50.38,
+   "max_abs_vs_ckpt": 41,
+   "pct_pixels_diff_gt2": 1.113
+  },
+  "frames_compared": 124
+ }
+}
