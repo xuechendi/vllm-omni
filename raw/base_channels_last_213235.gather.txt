@@ -1,0 +1,35 @@
+rank=0 bytes=72 ms=62.5 recv_ptr=0xffff8300ff1ff800 used_mib=16340 alloc_mib=13800 reserved_mib=14310
+rank=1 bytes=72 ms=62.8 recv_ptr=0x0 used_mib=15759 alloc_mib=13800 reserved_mib=14310
+rank=3 bytes=72 ms=63.1 recv_ptr=0x0 used_mib=15759 alloc_mib=13800 reserved_mib=14310
+rank=2 bytes=72 ms=63.0 recv_ptr=0x0 used_mib=15759 alloc_mib=13800 reserved_mib=14310
+rank=0 bytes=1179648 ms=70.7 recv_ptr=0xffff82aedb440000 used_mib=16340 alloc_mib=13807 reserved_mib=14310
+rank=1 bytes=1179648 ms=70.6 recv_ptr=0x0 used_mib=15759 alloc_mib=13800 reserved_mib=14310
+rank=3 bytes=1179648 ms=70.6 recv_ptr=0x0 used_mib=15759 alloc_mib=13800 reserved_mib=14310
+rank=2 bytes=1179648 ms=70.5 recv_ptr=0x0 used_mib=15759 alloc_mib=13800 reserved_mib=14310
+== warmup
+rank=1 bytes=168 ms=21.9 recv_ptr=0x0 used_mib=18147 alloc_mib=14089 reserved_mib=15346
+rank=3 bytes=168 ms=22.1 recv_ptr=0x0 used_mib=18147 alloc_mib=14089 reserved_mib=15346
+rank=0 bytes=168 ms=21.7 recv_ptr=0xffff8300ff1ff800 used_mib=18730 alloc_mib=14089 reserved_mib=15346
+rank=2 bytes=168 ms=22.2 recv_ptr=0x0 used_mib=18147 alloc_mib=14089 reserved_mib=15346
+rank=0 bytes=222953472 ms=295.0 recv_ptr=0xffff82b1ee000000 used_mib=19589 alloc_mib=14939 reserved_mib=16202
+rank=1 bytes=222953472 ms=295.3 recv_ptr=0x0 used_mib=18150 alloc_mib=14089 reserved_mib=15346
+rank=3 bytes=222953472 ms=295.3 recv_ptr=0x0 used_mib=18150 alloc_mib=14089 reserved_mib=15346
+rank=2 bytes=222953472 ms=294.4 recv_ptr=0x0 used_mib=18150 alloc_mib=14089 reserved_mib=15346
+== t1
+rank=1 bytes=168 ms=21.3 recv_ptr=0x0 used_mib=19748 alloc_mib=14089 reserved_mib=15384
+rank=0 bytes=168 ms=21.6 recv_ptr=0xffff8300ff1ff800 used_mib=20749 alloc_mib=14089 reserved_mib=15384
+rank=3 bytes=168 ms=21.5 recv_ptr=0x0 used_mib=19748 alloc_mib=14089 reserved_mib=15384
+rank=2 bytes=168 ms=21.4 recv_ptr=0x0 used_mib=19748 alloc_mib=14089 reserved_mib=15384
+rank=1 bytes=222953472 ms=75.8 recv_ptr=0x0 used_mib=19748 alloc_mib=14089 reserved_mib=15384
+rank=0 bytes=222953472 ms=75.6 recv_ptr=0xffff82b3a6200000 used_mib=21605 alloc_mib=14939 reserved_mib=16240
+rank=3 bytes=222953472 ms=75.5 recv_ptr=0x0 used_mib=19748 alloc_mib=14089 reserved_mib=15384
+rank=2 bytes=222953472 ms=75.3 recv_ptr=0x0 used_mib=19748 alloc_mib=14089 reserved_mib=15384
+== t2
+rank=0 bytes=168 ms=23.5 recv_ptr=0xffff8300ff1ff800 used_mib=22437 alloc_mib=14089 reserved_mib=15288
+rank=3 bytes=168 ms=23.8 recv_ptr=0x0 used_mib=21244 alloc_mib=14089 reserved_mib=15288
+rank=1 bytes=168 ms=23.4 recv_ptr=0x0 used_mib=21244 alloc_mib=14089 reserved_mib=15288
+rank=2 bytes=168 ms=23.5 recv_ptr=0x0 used_mib=21244 alloc_mib=14089 reserved_mib=15288
+rank=0 bytes=222953472 ms=79.4 recv_ptr=0xffff82b555600000 used_mib=23293 alloc_mib=14939 reserved_mib=16144
+rank=2 bytes=222953472 ms=78.3 recv_ptr=0x0 used_mib=21244 alloc_mib=14089 reserved_mib=15288
+rank=1 bytes=222953472 ms=78.7 recv_ptr=0x0 used_mib=21244 alloc_mib=14089 reserved_mib=15288
+rank=3 bytes=222953472 ms=78.9 recv_ptr=0x0 used_mib=21244 alloc_mib=14089 reserved_mib=15288

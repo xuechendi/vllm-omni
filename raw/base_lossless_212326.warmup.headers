@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+date: Wed, 23 Dec 2026 21:24:27 GMT
+server: uvicorn
+x-request-id: video_sync-a6dd2f91bdaa1b36
+x-model: /root/.cache/huggingface/hub/models--Wan-AI--Wan2.1-T2V-1.3B-Diffusers/snapshots/0fad780a534b6463e45facd96134c9f345acfa5b
+x-inference-time-s: 71.308
+x-stage-durations: {"Wan22Pipeline.text_encoder.forward":0.14800528064370155,"Wan22Pipeline.diffuse":59.55945781804621,"Wan22Pipeline.vae.decode":9.598584057763219,"queue_wait_ms":1.1145900934934616,"stage_0_gen_ms":70453.38073372841}
+x-peak-memory-mb: 17364.000
+content-length: 6599008
+content-type: video/mp4
+
