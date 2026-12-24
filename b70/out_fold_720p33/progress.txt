@@ -1,0 +1,15 @@
+2026-12-24T01:07:10 == fold_off_cp start (src=/work/fold_cp extra=) idle mem 210,840
+2026-12-24T01:08:17 fold_off_cp up after 60 s, mem 16726,65169
+fold_off_cp,warm,2,200,14.014168,6.994757,5.542569,23657,92891,c02bed46cc6d
+fold_off_cp,timed1,8,200,15.521397,2.001888,12.051380,23659,92898,fc8393bfc9e2
+fold_off_cp,timed2,8,200,15.445461,1.998714,12.054564,23659,92899,fc8393bfc9e2
+fold_off_cp,timed3,8,200,15.613780,2.002455,12.089534,23659,92899,fc8393bfc9e2
+2026-12-24T01:10:31 == fold_off_cp done, idle mem 210,840
+2026-12-24T01:10:37 == fold_perrank_conv3d_cp start (src=/work/fold_cp extra=--vae-tile-per-rank) idle mem 210,840
+2026-12-24T01:11:44 fold_perrank_conv3d_cp up after 60 s, mem 16898,65495
+fold_perrank_conv3d_cp,warm,2,200,16.963702,9.919175,5.633488,25280,98039,521263b5de26
+fold_perrank_conv3d_cp,timed1,8,200,15.003259,1.510066,12.166243,25281,98043,362d622f4db7
+fold_perrank_conv3d_cp,timed2,8,200,15.055160,1.517101,12.169898,25281,98043,362d622f4db7
+fold_perrank_conv3d_cp,timed3,8,200,14.841780,1.506911,12.023830,25281,98043,362d622f4db7
+2026-12-24T01:13:59 == fold_perrank_conv3d_cp done, idle mem 210,840
+2026-12-24T01:13:59 ALLDONE

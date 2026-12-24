@@ -1,0 +1,4 @@
+tag,req,steps,http,e2e_s,vae_decode_s,diffuse_s,mem_max_mib,mem_sum_mib,md5
+fix_ll_off,warm,2,200,38.206086,14.018673,21.383170,139526,554854,e7f5a7e35ad8
+fix_ll_off,timed1,8,200,83.801632,2.869691,78.353788,163826,653523,12272ad7d324
+fix_ll_off,timed2,8,200,89.828961,2.915401,84.283171,163801,654636,12272ad7d324

@@ -1,0 +1,2 @@
+fold_off_cp|/work/fold_cp|
+fold_perrank_conv3d_cp|/work/fold_cp|--vae-tile-per-rank

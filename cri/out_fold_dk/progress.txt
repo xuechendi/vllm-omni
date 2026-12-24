@@ -1,0 +1,28 @@
+pinned clocks: 0000:50:00.0:2300/2300 0000:54:00.0:2300/2300 0000:bc:00.0:2300/2300 0000:c0:00.0:2300/2300 
+2026-12-24T02:02:59 == fold_ll start (src=/work/dk_conv3d/site:/work/fold extra=--vae-tile-per-rank) idle mem 31,124
+2026-12-24T02:05:01 fold_ll up after 120 s, mem 68157,272476
+fold_ll,warm,2,200,34.991369,10.782790,21.286727,138856,553510,33dc66d5b860
+fold_ll,timed1,8,200,83.978532,2.846103,78.390304,163827,654160,b26c8f741efc
+fold_ll,timed2,8,200,87.402508,2.964259,81.708190,163787,654660,b26c8f741efc
+2026-12-24T02:09:09 == fold_ll done, idle mem 31,124
+2026-12-24T02:09:11 == fold_ll_conv3d start (src=/work/dk_conv3d/site:/work/fold extra=--vae-tile-per-rank) idle mem 31,124
+2026-12-24T02:11:13 fold_ll_conv3d up after 120 s, mem 68095,272322
+fold_ll_conv3d,warm,2,200,29.710368,5.212583,21.609501,138508,552530,33dc66d5b860
+fold_ll_conv3d,timed1,8,200,82.367233,1.396131,78.556853,163794,654665,b26c8f741efc
+fold_ll_conv3d,timed2,8,200,85.865291,1.388633,82.066186,163817,654242,b26c8f741efc
+2026-12-24T02:15:13 == fold_ll_conv3d done, idle mem 31,124
+2026-12-24T02:15:14 == fold_cl start (src=/work/dk_conv3d/site:/work/fold extra=--vae-tile-per-rank --vae-fast-path channels_last) idle mem 31,124
+2026-12-24T02:17:16 fold_cl up after 120 s, mem 67978,271822
+fold_cl,warm,2,200,27.730933,3.558260,21.359591,139114,555362,92a86ac5675d
+fold_cl,timed1,8,200,82.198244,1.553490,78.155811,163826,653601,b0f5c09f1ec7
+fold_cl,timed2,8,200,86.578851,1.485885,82.596296,163711,652870,b0f5c09f1ec7
+2026-12-24T02:21:15 == fold_cl done, idle mem 31,124
+2026-12-24T02:21:16 == fold_cl_conv3d start (src=/work/dk_conv3d/site:/work/fold extra=--vae-tile-per-rank --vae-fast-path channels_last) idle mem 31,124
+2026-12-24T02:23:08 fold_cl_conv3d up after 110 s, mem 67995,271786
+fold_cl_conv3d,warm,2,200,26.741274,2.665884,21.334691,138468,551196,ce15e9df82c0
+fold_cl_conv3d,timed1,8,200,83.882365,2.662120,78.676371,163818,642267,8c4d86c6f26c
+fold_cl_conv3d,timed2,8,200,105.285573,1.188689,101.616817,163809,653788,8c4d86c6f26c
+2026-12-24T02:27:26 == fold_cl_conv3d done, idle mem 31,124
+2026-12-24T02:27:26 ALLDONE
+SIGID since start: 439
+restored clocks: 0000:50:00.0:2500/2500 0000:54:00.0:2500/2500 0000:bc:00.0:2500/2500 0000:c0:00.0:2500/2500 

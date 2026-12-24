@@ -1,0 +1,2 @@
+fix_ll_conv3d|/work/dk_conv3d/site:/work/fold2|--vae-tile-per-rank|VLLM_OMNI_XPU_DEEPKLOX_CONV3D=1
+fix_cl_conv3d|/work/dk_conv3d/site:/work/fold2|--vae-tile-per-rank --vae-fast-path channels_last|VLLM_OMNI_XPU_DEEPKLOX_CONV3D=1

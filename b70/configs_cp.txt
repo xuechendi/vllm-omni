@@ -1,0 +1,4 @@
+main_cp|/work/main_cp|
+pr_off_cp|/work/pr_cp|
+pr_perrank_cp|/work/pr_cp|--vae-tile-per-rank
+pr_crop_cp|/work/pr_cp|--vae-parallel-mode crop
