@@ -1,0 +1,684 @@
+/opt/venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.6.0
+rootdir: /d/head
+configfile: pyproject.toml
+plugins: xdist-3.9.0, asyncio-1.4.0, hypothesis-6.165.10, schemathesis-4.34.4, mock-3.17.0, cov-7.1.0, anyio-4.14.2, rerunfailures-16.6, forked-1.7.5, shard-0.1.2, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 64 items
+Running 64 items in this shard
+
+tests/diffusion/layers/test_fused_gelu_quant.py ..........               [ 15%]
+tests/diffusion/layers/test_fused_add_norm_quant.py .............        [ 35%]
+tests/diffusion/layers/test_fused_quant_compile_logging.py .             [ 37%]
+tests/diffusion/layers/test_fused_quant_contracts.py ................... [ 67%]
+.....                                                                    [ 75%]
+tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py ..... [ 82%]
+...                                                                      [ 87%]
+tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual.py ...       [ 92%]
+tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual_loop.py .... [ 98%]
+.                                                                        [100%]
+
+=============================== warnings summary ===============================
+../../opt/venv/lib/python3.14/site-packages/anyio/pytest_plugin.py:14
+  /opt/venv/lib/python3.14/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<frozen importlib._bootstrap>:496
+  <frozen importlib._bootstrap>:496: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:496
+  <frozen importlib._bootstrap>:496: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+vllm_omni/__init__.py:22
+  /d/head/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+  This typically happens in development mode before building.
+  Using fallback version 'dev'.
+    from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+____________________ test_fused_matches_unfused[tanh-False] ____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[tanh-False]
+____________________ test_fused_matches_unfused[tanh-True] _____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[tanh-True]
+____________________ test_fused_matches_unfused[none-False] ____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[none-False]
+____________________ test_fused_matches_unfused[none-True] _____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[none-True]
+_____________________ test_falls_back_without_mx_consumer ______________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_falls_back_without_mx_consumer
+_________________ test_fused_gelu_quant_cold_fullgraph_compile _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_gelu_quant_cold_fullgraph_compile
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:convert_frame.py:311 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:output_graph.py:3285 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2513 
+DEBUG    torch.__trace:autograd_cache.py:1376 
+DEBUG    torch.__trace:compile_fx.py:3124 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:3155 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:graph_capture.py:436 
+DEBUG    torch.__trace:graph_capture.py:454 
+DEBUG    torch.__trace:graph_compile.py:381 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:2913 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:2944 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:1655 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:1707 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:1745 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:graph.py:3262 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2513 
+DEBUG    torch.__trace:compile_fx.py:1469 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:codegen.py:131 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:guards.py:6317 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2133 
+DEBUG    torch.__trace:utils.py:2474
+____________ test_real_linear_receives_quantized_activation[online] ____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_real_linear_receives_quantized_activation[online]
+_____________ test_real_linear_receives_quantized_activation[inc] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_real_linear_receives_quantized_activation[inc]
+_________ test_real_linear_without_quant_key_keeps_tensor_path[online] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_real_linear_without_quant_key_keeps_tensor_path[online]
+__________ test_real_linear_without_quant_key_keeps_tensor_path[inc] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_real_linear_without_quant_key_keeps_tensor_path[inc]
+____________________ test_fused_matches_unfused[True-False] ____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[True-False]
+____________________ test_fused_matches_unfused[True-True] _____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[True-True]
+___________________ test_fused_matches_unfused[False-False] ____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[False-False]
+____________________ test_fused_matches_unfused[False-True] ____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_matches_unfused[False-True]
+__________ test_not_fused_without_mx_consumer_or_per_batch_modulation __________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_not_fused_without_mx_consumer_or_per_batch_modulation
+_________________ test_layernorm_quant_matches_unfused[False] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_matches_unfused[False]
+__________________ test_layernorm_quant_matches_unfused[True] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_matches_unfused[True]
+____________ test_layernorm_quant_dispatches_with_vllm_xpu_kernels _____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_dispatches_with_vllm_xpu_kernels
+__________ test_layernorm_quant_bias_and_eps_reach_the_kernel[False] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_bias_and_eps_reach_the_kernel[False]
+___________ test_layernorm_quant_bias_and_eps_reach_the_kernel[True] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_bias_and_eps_reach_the_kernel[True]
+_________________ test_layernorm_quant_cold_fullgraph_compile __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_cold_fullgraph_compile
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:convert_frame.py:311 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:output_graph.py:3285 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2513 
+DEBUG    torch.__trace:autograd_cache.py:1376 
+DEBUG    torch.__trace:compile_fx.py:3124 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:3155 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:graph_capture.py:436 
+DEBUG    torch.__trace:graph_capture.py:454 
+DEBUG    torch.__trace:graph_compile.py:381 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:2913 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:2944 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:1655 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:1707 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:compile_fx.py:1745 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:graph.py:3262 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:async_compile.py:144 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2513 
+DEBUG    torch.__trace:compile_fx.py:1469 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:codegen.py:131 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:guards.py:6317 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2133 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2133
+________________ test_layernorm_quant_into_real_linear[online] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_into_real_linear[online]
+__________________ test_layernorm_quant_into_real_linear[inc] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_layernorm_quant_into_real_linear[inc]
+________ test_first_use_log_is_skipped_inside_a_cold_fullgraph_compile _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_first_use_log_is_skipped_inside_a_cold_fullgraph_compile
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:convert_frame.py:311 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:output_graph.py:3285 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:guards.py:6317 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2133 
+DEBUG    torch.__trace:utils.py:2474
+_____________ test_probe_accepts_valid_kernel_and_enables_consumer _____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_accepts_valid_kernel_and_enables_consumer
+__________ test_probe_disables_fusion_on_broken_kernel[out_of_place] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_broken_kernel[out_of_place]
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:114 Disabling fused_add_layer_norm_quant: kernel output or in-place residual contract mismatch
+__________ test_probe_disables_fusion_on_broken_kernel[dropped_gate] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_broken_kernel[dropped_gate]
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:114 Disabling fused_add_layer_norm_quant: kernel output or in-place residual contract mismatch
+________ test_probe_disables_fusion_on_broken_kernel[wrong_tuple_order] ________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_broken_kernel[wrong_tuple_order]
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:165 Disabling fused_add_layer_norm_quant after probe failure: fused_add_layer_norm_mxfp8 (with implementation in <module 'torch._library.custom_ops' from '/opt/venv/lib/python3.14/site-packages/torch/_library/custom_ops.py'>): The output of this custom operator (1) must not also be an input to this custom operator and (2) may not alias any inputs to this custom operator or other returns. The most common way to trigger this error is if we have y = custom_op(x) and y and x are the same Tensor. Please instead return a clone of the offending output tensor(s) (e.g. return x.clone()) or refactor the custom operator to not return y.
+___________ test_probe_disables_fusion_on_broken_kernel[short_tuple] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_broken_kernel[short_tuple]
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:165 Disabling fused_add_layer_norm_quant after probe failure: not enough values to unpack (expected 3, got 2)
+________ test_probe_disables_fusion_on_broken_kernel[transposed_scale] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_broken_kernel[transposed_scale]
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:114 Disabling fused_add_layer_norm_quant: kernel output or in-place residual contract mismatch
+________ test_probe_disables_fusion_on_broken_kernel[wrong_modulation] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_broken_kernel[wrong_modulation]
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:118 Disabling fused_add_layer_norm_quant: quantized activation mismatch
+__________ test_probe_disables_fusion_on_broken_kernel[runtime_error] __________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_broken_kernel[runtime_error]
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:165 Disabling fused_add_layer_norm_quant after probe failure: kernel failure
+______________ test_probe_disables_fusion_on_two_segment_mismatch ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_probe_disables_fusion_on_two_segment_mismatch
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:118 Disabling fused_add_layer_norm_quant: quantized activation mismatch
+_________ test_fused_add_layernorm_quant_wrapper_contract[True-False] __________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_wrapper_contract[True-False]
+__________ test_fused_add_layernorm_quant_wrapper_contract[True-True] __________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_wrapper_contract[True-True]
+_________ test_fused_add_layernorm_quant_wrapper_contract[False-False] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_wrapper_contract[False-False]
+_________ test_fused_add_layernorm_quant_wrapper_contract[False-True] __________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_wrapper_contract[False-True]
+________ test_fused_add_layernorm_quant_2seg_wrapper_contract[0-False] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_2seg_wrapper_contract[0-False]
+_________ test_fused_add_layernorm_quant_2seg_wrapper_contract[0-True] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_2seg_wrapper_contract[0-True]
+________ test_fused_add_layernorm_quant_2seg_wrapper_contract[3-False] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_2seg_wrapper_contract[3-False]
+_________ test_fused_add_layernorm_quant_2seg_wrapper_contract[3-True] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_2seg_wrapper_contract[3-True]
+________ test_fused_add_layernorm_quant_2seg_wrapper_contract[8-False] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_2seg_wrapper_contract[8-False]
+_________ test_fused_add_layernorm_quant_2seg_wrapper_contract[8-True] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_quant_2seg_wrapper_contract[8-True]
+____________ test_fused_add_layernorm_custom_ops_fullgraph_compile _____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_add_layernorm_custom_ops_fullgraph_compile
+------------------------------ Captured log call -------------------------------
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:structured.py:28 
+DEBUG    torch.__trace:convert_frame.py:311 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:meta_utils.py:302 
+DEBUG    torch.__trace:meta_utils.py:541 
+DEBUG    torch.__trace:meta_utils.py:2412 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:output_graph.py:3285 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:graph_capture.py:436 
+DEBUG    torch.__trace:graph_capture.py:454 
+DEBUG    torch.__trace:graph_compile.py:381 
+DEBUG    torch.__trace:codegen.py:131 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:guards.py:6317 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2474 
+DEBUG    torch.__trace:utils.py:2133 
+DEBUG    torch.__trace:utils.py:2474
+______________ test_fused_gelu_quant_wrapper_contract[none-False] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_gelu_quant_wrapper_contract[none-False]
+______________ test_fused_gelu_quant_wrapper_contract[none-True] _______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_gelu_quant_wrapper_contract[none-True]
+______________ test_fused_gelu_quant_wrapper_contract[tanh-False] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_gelu_quant_wrapper_contract[tanh-False]
+______________ test_fused_gelu_quant_wrapper_contract[tanh-True] _______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_gelu_quant_wrapper_contract[tanh-True]
+_________________ test_deferred_loop_matches_eager_loop[zero] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_deferred_loop_matches_eager_loop[zero]
+_______________ test_deferred_loop_matches_eager_loop[interior] ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_deferred_loop_matches_eager_loop[interior]
+_____________ test_deferred_loop_matches_eager_loop[local-seq-len] _____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_deferred_loop_matches_eager_loop[local-seq-len]
+_______________ test_dropping_or_doubling_a_residual_is_detected _______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_dropping_or_doubling_a_residual_is_detected
+______________ test_two_segment_kernel_path_matches_unfused[zero] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_two_segment_kernel_path_matches_unfused[zero]
+____________ test_two_segment_kernel_path_matches_unfused[interior] ____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_two_segment_kernel_path_matches_unfused[interior]
+_________ test_two_segment_kernel_path_matches_unfused[local-seq-len] __________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_two_segment_kernel_path_matches_unfused[local-seq-len]
+___________ test_two_segment_mismatched_kernel_falls_back_to_unfused ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_two_segment_mismatched_kernel_falls_back_to_unfused
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:114 Disabling fused_add_layer_norm_quant: kernel output or in-place residual contract mismatch
+_______________ test_original_block_path_without_fused_consumer ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_original_block_path_without_fused_consumer
+______________________ test_deferral_with_fused_consumer _______________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_deferral_with_fused_consumer
+___________________ test_bf16_linear_is_not_a_fused_consumer ___________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_bf16_linear_is_not_a_fused_consumer
+____________________ test_deferred_loop_matches_eager_loop _____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_deferred_loop_matches_eager_loop
+__________________ test_dropping_the_final_flush_is_detected ___________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_dropping_the_final_flush_is_detected
+____________ test_block_returns_pending_residual_without_adding_it _____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_block_returns_pending_residual_without_adding_it
+____________________ test_fused_kernel_loop_matches_unfused ____________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_kernel_loop_matches_unfused
+___________ test_mismatched_kernel_probe_falls_back_to_unfused_loop ____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_mismatched_kernel_probe_falls_back_to_unfused_loop
+------------------------------ Captured log call -------------------------------
+WARNING  vllm_omni.diffusion.layers.fused_add_norm_quant:fused_add_norm_quant.py:114 Disabling fused_add_layer_norm_quant: kernel output or in-place residual contract mismatch
+--- Running Summary
+=========================== short test summary info ============================
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[tanh-False]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[tanh-True]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[none-False]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[none-True]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_falls_back_without_mx_consumer
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_gelu_quant_cold_fullgraph_compile
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_receives_quantized_activation[online]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_receives_quantized_activation[inc]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_without_quant_key_keeps_tensor_path[online]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_without_quant_key_keeps_tensor_path[inc]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[True-False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[True-True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[False-False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[False-True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_not_fused_without_mx_consumer_or_per_batch_modulation
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_matches_unfused[False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_matches_unfused[True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_dispatches_with_vllm_xpu_kernels
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_bias_and_eps_reach_the_kernel[False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_bias_and_eps_reach_the_kernel[True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_cold_fullgraph_compile
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_into_real_linear[online]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_into_real_linear[inc]
+PASSED tests/diffusion/layers/test_fused_quant_compile_logging.py::test_first_use_log_is_skipped_inside_a_cold_fullgraph_compile
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_accepts_valid_kernel_and_enables_consumer
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_broken_kernel[out_of_place]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_broken_kernel[dropped_gate]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_broken_kernel[wrong_tuple_order]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_broken_kernel[short_tuple]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_broken_kernel[transposed_scale]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_broken_kernel[wrong_modulation]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_broken_kernel[runtime_error]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_probe_disables_fusion_on_two_segment_mismatch
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_wrapper_contract[True-False]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_wrapper_contract[True-True]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_wrapper_contract[False-False]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_wrapper_contract[False-True]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_2seg_wrapper_contract[0-False]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_2seg_wrapper_contract[0-True]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_2seg_wrapper_contract[3-False]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_2seg_wrapper_contract[3-True]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_2seg_wrapper_contract[8-False]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_quant_2seg_wrapper_contract[8-True]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_add_layernorm_custom_ops_fullgraph_compile
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_gelu_quant_wrapper_contract[none-False]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_gelu_quant_wrapper_contract[none-True]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_gelu_quant_wrapper_contract[tanh-False]
+PASSED tests/diffusion/layers/test_fused_quant_contracts.py::test_fused_gelu_quant_wrapper_contract[tanh-True]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_deferred_loop_matches_eager_loop[zero]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_deferred_loop_matches_eager_loop[interior]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_deferred_loop_matches_eager_loop[local-seq-len]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_dropping_or_doubling_a_residual_is_detected
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_two_segment_kernel_path_matches_unfused[zero]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_two_segment_kernel_path_matches_unfused[interior]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_two_segment_kernel_path_matches_unfused[local-seq-len]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_two_segment_mismatched_kernel_falls_back_to_unfused
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual.py::test_original_block_path_without_fused_consumer
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual.py::test_deferral_with_fused_consumer
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual.py::test_bf16_linear_is_not_a_fused_consumer
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual_loop.py::test_deferred_loop_matches_eager_loop
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual_loop.py::test_dropping_the_final_flush_is_detected
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual_loop.py::test_block_returns_pending_residual_without_adding_it
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual_loop.py::test_fused_kernel_loop_matches_unfused
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual_loop.py::test_mismatched_kernel_probe_falls_back_to_unfused_loop
+======================== 64 passed, 4 warnings in 9.40s ========================
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
