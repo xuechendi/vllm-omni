@@ -1,0 +1,37 @@
+pinned clocks: 0000:50:00.0:2300/2300 0000:54:00.0:2300/2300 0000:bc:00.0:2300/2300 0000:c0:00.0:2300/2300 
+2026-12-30T17:51:30 == base start (src=/d/base extra=) idle mem 31,124
+2026-12-30T17:53:43 base up after 130 s, mem 46473,177246
+base,warm,2,200,39.726720,12.801039,24.118181,53690,200613,f79e81cdd42a
+base,timed1,8,200,104.208900,7.659061,94.015989,58180,218237,44736cca86ab
+base,timed2,8,200,104.645768,7.670065,94.191015,62736,236117,44736cca86ab
+2026-12-30T17:58:34 == base done, idle mem 31,124
+2026-12-30T17:58:35 == head start (src=/d/head extra=) idle mem 31,124
+2026-12-30T18:00:37 head up after 120 s, mem 46467,177250
+head,warm,2,200,38.424858,12.768432,22.792144,54430,203577,81ca4d6d9e2b
+head,timed1,8,200,98.617696,7.610420,88.367235,58184,220467,6c27a773c458
+head,timed2,8,200,93.879269,4.454021,86.815932,62000,237603,6c27a773c458
+2026-12-30T18:05:11 == head done, idle mem 31,124
+2026-12-30T18:05:12 == base2 start (src=/d/base extra=) idle mem 31,124
+2026-12-30T18:07:15 base2 up after 120 s, mem 46469,177242
+base2,warm,2,200,37.015039,10.126138,24.036047,53678,200597,f79e81cdd42a
+base2,timed1,8,200,99.562196,4.401950,92.525569,58166,218207,44736cca86ab
+base2,timed2,8,200,104.151979,7.536683,94.014914,62738,236113,44736cca86ab
+2026-12-30T18:11:58 == base2 done, idle mem 31,124
+2026-12-30T18:11:58 ALLDONE
+SIGID since start: 0
+base fused-active lines: 0
+head fused-active lines: 12
+      1   0%|          | 0/2 [00:00<?, ?it/s](DiffusionWorker_SP0_CFG1 pid=36) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] LayerNorm + MXFP8 activation quantization active for QKVParallelLinear
+      1 (DiffusionWorker_SP0_CFG0 pid=34) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] LayerNorm + MXFP8 activation quantization active for QKVParallelLinear
+      1 (DiffusionWorker_SP0_CFG0 pid=34) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused GELU + MXFP8 activation quantization active for RowParallelLinear
+      1 (DiffusionWorker_SP0_CFG0 pid=34) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused residual add + LayerNorm + MXFP8 activation quantization active for ColumnParallelLinear
+      1 (DiffusionWorker_SP0_CFG1 pid=36) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused GELU + MXFP8 activation quantization active for RowParallelLinear
+      1 (DiffusionWorker_SP0_CFG1 pid=36) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused residual add + LayerNorm + MXFP8 activation quantization active for ColumnParallelLinear
+      1 (DiffusionWorker_SP1_CFG0 pid=35) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] LayerNorm + MXFP8 activation quantization active for QKVParallelLinear
+      1 (DiffusionWorker_SP1_CFG0 pid=35) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused GELU + MXFP8 activation quantization active for RowParallelLinear
+      1 (DiffusionWorker_SP1_CFG0 pid=35) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused residual add + LayerNorm + MXFP8 activation quantization active for ColumnParallelLinear
+      1 (DiffusionWorker_SP1_CFG1 pid=37) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] LayerNorm + MXFP8 activation quantization active for QKVParallelLinear
+      1 (DiffusionWorker_SP1_CFG1 pid=37) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused GELU + MXFP8 activation quantization active for RowParallelLinear
+      1 (DiffusionWorker_SP1_CFG1 pid=37) INFO 12-30 18:00:25 [fused_add_norm_quant.py:159] fused residual add + LayerNorm + MXFP8 activation quantization active for ColumnParallelLinear
+base2 fused-active lines: 0
+restored clocks: 0000:50:00.0:2500/2500 0000:54:00.0:2500/2500 0000:bc:00.0:2500/2500 0000:c0:00.0:2500/2500 

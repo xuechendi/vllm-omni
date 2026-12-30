@@ -1,0 +1,15 @@
+pinned clocks: 0000:50:00.0:2300/2300 0000:54:00.0:2300/2300 0000:bc:00.0:2300/2300 0000:c0:00.0:2300/2300 
+2026-12-30T20:36:50+00:00 == base start (src=/d/base)
+base,rc=0,gen_s=75.1537,mem_max_mib,mem_sum_mib=46367,173434,md5=11764abf72ca
+base fused-active lines: 0
+2026-12-30T20:40:13+00:00 == head start (src=/d/head)
+head,rc=0,gen_s=67.2432,mem_max_mib,mem_sum_mib=45781,171594,md5=2d5d09908f9c
+head fused-active lines: 8
+      4 fused GELU + MXFP8 activation quantization active for RowParallelLinear
+      4 fused two-segment residual add + LayerNorm + MXFP8 activation quantization active for ColumnParallelLinear
+2026-12-30T20:43:29+00:00 == base2 start (src=/d/base)
+base2,rc=0,gen_s=67.4601,mem_max_mib,mem_sum_mib=46369,173450,md5=11764abf72ca
+base2 fused-active lines: 0
+SIGID since start: 0
+ALLDONE
+restored clocks: 0000:50:00.0:2500/2500 0000:54:00.0:2500/2500 0000:bc:00.0:2500/2500 0000:c0:00.0:2500/2500 

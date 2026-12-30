@@ -1,0 +1,35 @@
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[tanh-False]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[tanh-True]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[none-False]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_matches_unfused[none-True]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_falls_back_without_mx_consumer
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_fused_gelu_quant_cold_fullgraph_compile
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_receives_quantized_activation[online]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_receives_quantized_activation[inc]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_without_quant_key_keeps_tensor_path[online]
+PASSED tests/diffusion/layers/test_fused_gelu_quant.py::test_real_linear_without_quant_key_keeps_tensor_path[inc]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[True-False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[True-True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[False-False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_fused_matches_unfused[False-True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_not_fused_without_mx_consumer_or_per_batch_modulation
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_matches_unfused[False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_matches_unfused[True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_dispatches_with_vllm_xpu_kernels
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_bias_and_eps_reach_the_kernel[False]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_bias_and_eps_reach_the_kernel[True]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_cold_fullgraph_compile
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_into_real_linear[online]
+PASSED tests/diffusion/layers/test_fused_add_norm_quant.py::test_layernorm_quant_into_real_linear[inc]
+PASSED tests/diffusion/layers/test_fused_quant_compile_logging.py::test_first_use_log_is_skipped_inside_a_cold_fullgraph_compile
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_deferred_loop_matches_eager_loop[zero]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_deferred_loop_matches_eager_loop[interior]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_deferred_loop_matches_eager_loop[local-seq-len]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_dropping_or_doubling_a_residual_is_detected
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_two_segment_kernel_path_matches_unfused[zero]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_two_segment_kernel_path_matches_unfused[interior]
+PASSED tests/diffusion/models/wan2_2/test_wan22_s2v_defer_ffn_residual.py::test_two_segment_kernel_path_matches_unfused[local-seq-len]
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual.py::test_original_block_path_without_fused_consumer
+PASSED tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual.py::test_deferral_with_fused_consumer
+SKIPPED [1] tests/diffusion/models/wan2_2/test_wan22_defer_ffn_residual.py:53: fused add + LayerNorm + MXFP8 kernel installed
+================== 33 passed, 1 skipped, 4 warnings in 17.21s ==================

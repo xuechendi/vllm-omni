@@ -1,0 +1,93 @@
+== base
+      1 Total generation time: 75.1537 seconds (75153.72 ms)
+      4 [DiffusionPipelineProfiler] Method path tokenizer.forward not found
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 32.877291s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 40.283206s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 40.507149s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 40.546676s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 68.335606s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 68.376495s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 68.405222s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 74.142743s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041358s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041406s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041507s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.129536s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 2.398510s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 2.406783s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 2.412882s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 2.495908s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 15.367981s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 15.406667s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 15.436828s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 21.168568s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 12.530319s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 2.367502s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 2.369422s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 2.370208s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 2.470803s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.036159s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.039578s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.072263s
+== head
+      1 Total generation time: 67.2432 seconds (67243.17 ms)
+      4 [DiffusionPipelineProfiler] Method path tokenizer.forward not found
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 30.020653s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 37.619961s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 37.678284s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 37.823983s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 57.819346s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 57.912701s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 57.917758s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 66.220657s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041247s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041400s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.053427s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.129677s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.023726s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.093296s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.154565s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.158669s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 11.217754s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 11.296089s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 11.297854s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 19.606074s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.621375s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.652629s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.656346s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.670194s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 12.546420s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.038271s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.059220s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.072859s
+== base2
+      1 Total generation time: 67.4601 seconds (67460.10 ms)
+      4 [DiffusionPipelineProfiler] Method path tokenizer.forward not found
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 33.299470s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 40.831332s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 40.897627s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.diffuse took 40.935682s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 61.023042s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 61.047800s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 61.052611s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.forward took 66.491544s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041266s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041290s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.041691s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 0.130156s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.034039s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.066256s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.070700s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.text_encoder.forward took 1.119279s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 11.260161s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 11.274124s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 11.287702s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.decode took 16.732779s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.630421s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.631068s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.658100s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 1.659336s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 12.529288s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.035239s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.072320s
+      1 [DiffusionPipelineProfiler] Wan22S2VPipeline.vae.encode took 5.097952s
