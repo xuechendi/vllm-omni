@@ -1,0 +1,8 @@
+{
+ "noise": {
+  "lpips": 0.0536,
+  "psnr": 30.01,
+  "audio_spec_cos": 0.9937,
+  "audio_rms_ratio": 1.0724
+ }
+}

@@ -1,0 +1,339 @@
+=== [1] CPU-only container pytest (-m cpu, head=ed67a075468c23390e8f58c1df525b72e703ba8e) ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.1.0, pluggy-1.6.0 -- /opt/venv/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /tmp/pr13514_verify/head
+configfile: pyproject.toml
+plugins: cov-6.3.0, huggingface_hub-2.8.0, mock-3.14.0, xdist-3.8.0, typeguard-4.7.0, hydra-core-1.3.8, shard-0.1.2, anyio-4.14.2, schemathesis-4.34.4, forked-1.7.5, rerunfailures-16.6, timeout-2.4.0, hypothesis-6.165.10, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 97 items / 59 deselected / 38 selected
+Running 38 items in this shard: tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[cuda-True], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[xpu-True], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[maca-True], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[rdna4-True], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[rocm-False], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[musa-False], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[npu-False], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[cpu-False], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-cuda], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-xpu], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-rdna4], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-cuda], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-xpu], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-rdna4], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype0-cuda], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype0-xpu], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype1-cuda], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype1-xpu], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_platform_device[cuda], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_platform_device[xpu], tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_interleaved_stays_off_on_xpu, tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_dispatches_to_token_kernel, tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-eager], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-strided], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-compiled], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[cuda-compiled], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[cuda-strided], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[other-platform], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[rdna4-token], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[rdna4-strided], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-interleaved], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-zero-tokens], tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-fp32], tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_qk_norm_rope_uses_torch_npu_fused_primitives_without_mindiesd, tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_qk_norm_rope_ignores_installed_mindiesd, tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_eagle_receives_original_packed_qkv, tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_packed_qkv_fallback[npu-without-eagle], tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_packed_qkv_fallback[non-npu-with-eagle]
+
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[cuda-True] PASSED [  2%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[xpu-True] PASSED [  5%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[maca-True] PASSED [  7%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[rdna4-True] PASSED [ 10%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[rocm-False] PASSED [ 13%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[musa-False] PASSED [ 15%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[npu-False] PASSED [ 18%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[cpu-False] PASSED [ 21%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-cuda] PASSED [ 23%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-xpu] PASSED [ 26%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-rdna4] PASSED [ 28%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-cuda] PASSED [ 31%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-xpu] PASSED [ 34%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-rdna4] PASSED [ 36%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype0-cuda] PASSED [ 39%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype0-xpu] PASSED [ 42%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype1-cuda] PASSED [ 44%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype1-xpu] PASSED [ 47%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_platform_device[cuda] PASSED [ 50%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_platform_device[xpu] PASSED [ 52%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_interleaved_stays_off_on_xpu PASSED [ 55%]
+tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_dispatches_to_token_kernel PASSED [ 57%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-eager] PASSED [ 60%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-strided] PASSED [ 63%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-compiled] PASSED [ 65%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[cuda-compiled] PASSED [ 68%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[cuda-strided] PASSED [ 71%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[other-platform] PASSED [ 73%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[rdna4-token] PASSED [ 76%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[rdna4-strided] PASSED [ 78%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-interleaved] PASSED [ 81%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-zero-tokens] PASSED [ 84%]
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-fp32] PASSED [ 86%]
+tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_qk_norm_rope_uses_torch_npu_fused_primitives_without_mindiesd PASSED [ 89%]
+tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_qk_norm_rope_ignores_installed_mindiesd PASSED [ 92%]
+tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_eagle_receives_original_packed_qkv PASSED [ 94%]
+tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_packed_qkv_fallback[npu-without-eagle] PASSED [ 97%]
+tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_packed_qkv_fallback[non-npu-with-eagle] PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../opt/venv/lib/python3.14/site-packages/torch/xpu/__init__.py:248: 5 warnings
+tests/diffusion/layers/test_fused_qk_norm_rope_maca.py: 11 warnings
+  /opt/venv/lib/python3.14/site-packages/torch/xpu/__init__.py:248: UserWarning: Can't initialize Level Zero Sysman
+    return _enum_zes_device_infos(visible_mask)
+
+../../../opt/venv/lib/python3.14/site-packages/torch/xpu/__init__.py:275
+  /opt/venv/lib/python3.14/site-packages/torch/xpu/__init__.py:275: UserWarning: XPU device count is zero! (Triggered internally at /__w/pytorch/pytorch/c10/xpu/XPUFunctions.cpp:113.)
+    count = torch._C._xpu_getDeviceCount() if zes_count < 0 else zes_count
+
+<frozen importlib._bootstrap>:496
+  <frozen importlib._bootstrap>:496: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:496
+  <frozen importlib._bootstrap>:496: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+vllm_omni/__init__.py:22
+  /tmp/pr13514_verify/head/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+  This typically happens in development mode before building.
+  Using fallback version 'dev'.
+    from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+
+../../../opt/venv/lib/python3.14/site-packages/torch/jit/_script.py:1485
+  /opt/venv/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_________________ test_half_split_gate_by_platform[cuda-True] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[cuda-True]
+__________________ test_half_split_gate_by_platform[xpu-True] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[xpu-True]
+_________________ test_half_split_gate_by_platform[maca-True] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[maca-True]
+_________________ test_half_split_gate_by_platform[rdna4-True] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[rdna4-True]
+_________________ test_half_split_gate_by_platform[rocm-False] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[rocm-False]
+_________________ test_half_split_gate_by_platform[musa-False] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[musa-False]
+_________________ test_half_split_gate_by_platform[npu-False] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[npu-False]
+_________________ test_half_split_gate_by_platform[cpu-False] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_by_platform[cpu-False]
+_____________ test_half_split_gate_needs_h3_geometry[128-64-cuda] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_h3_geometry[128-64-cuda]
+______________ test_half_split_gate_needs_h3_geometry[128-64-xpu] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_h3_geometry[128-64-xpu]
+_____________ test_half_split_gate_needs_h3_geometry[128-64-rdna4] _____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_h3_geometry[128-64-rdna4]
+______________ test_half_split_gate_needs_h3_geometry[64-32-cuda] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_h3_geometry[64-32-cuda]
+______________ test_half_split_gate_needs_h3_geometry[64-32-xpu] _______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_h3_geometry[64-32-xpu]
+_____________ test_half_split_gate_needs_h3_geometry[64-32-rdna4] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_h3_geometry[64-32-rdna4]
+_________________ test_half_split_gate_needs_bf16[dtype0-cuda] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_bf16[dtype0-cuda]
+_________________ test_half_split_gate_needs_bf16[dtype0-xpu] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_bf16[dtype0-xpu]
+_________________ test_half_split_gate_needs_bf16[dtype1-cuda] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_bf16[dtype1-cuda]
+_________________ test_half_split_gate_needs_bf16[dtype1-xpu] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_bf16[dtype1-xpu]
+_______________ test_half_split_gate_needs_platform_device[cuda] _______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_platform_device[cuda]
+_______________ test_half_split_gate_needs_platform_device[xpu] ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_gate_needs_platform_device[xpu]
+______________________ test_interleaved_stays_off_on_xpu _______________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_interleaved_stays_off_on_xpu
+__________________ test_half_split_dispatches_to_token_kernel __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_dispatches_to_token_kernel
+_________________ test_half_split_qk_rope_dispatch[maca-eager] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[maca-eager]
+________________ test_half_split_qk_rope_dispatch[maca-strided] ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[maca-strided]
+_______________ test_half_split_qk_rope_dispatch[maca-compiled] ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[maca-compiled]
+_______________ test_half_split_qk_rope_dispatch[cuda-compiled] ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[cuda-compiled]
+________________ test_half_split_qk_rope_dispatch[cuda-strided] ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[cuda-strided]
+_______________ test_half_split_qk_rope_dispatch[other-platform] _______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[other-platform]
+________________ test_half_split_qk_rope_dispatch[rdna4-token] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[rdna4-token]
+_______________ test_half_split_qk_rope_dispatch[rdna4-strided] ________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[rdna4-strided]
+______________ test_half_split_qk_rope_dispatch[maca-interleaved] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[maca-interleaved]
+______________ test_half_split_qk_rope_dispatch[maca-zero-tokens] ______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[maca-zero-tokens]
+_________________ test_half_split_qk_rope_dispatch[maca-fp32] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_half_split_qk_rope_dispatch[maca-fp32]
+____ test_npu_qk_norm_rope_uses_torch_npu_fused_primitives_without_mindiesd ____
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_npu_qk_norm_rope_uses_torch_npu_fused_primitives_without_mindiesd
+_______________ test_npu_qk_norm_rope_ignores_installed_mindiesd _______________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_npu_qk_norm_rope_ignores_installed_mindiesd
+_________________ test_npu_eagle_receives_original_packed_qkv __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_npu_eagle_receives_original_packed_qkv
+_________________ test_packed_qkv_fallback[npu-without-eagle] __________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_packed_qkv_fallback[npu-without-eagle]
+_________________ test_packed_qkv_fallback[non-npu-with-eagle] _________________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_packed_qkv_fallback[non-npu-with-eagle]
+--- Running Summary
+=========================== short test summary info ============================
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[cuda-True]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[xpu-True]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[maca-True]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[rdna4-True]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[rocm-False]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[musa-False]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[npu-False]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_by_platform[cpu-False]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-cuda]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-xpu]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[128-64-rdna4]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-cuda]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-xpu]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_h3_geometry[64-32-rdna4]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype0-cuda]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype0-xpu]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype1-cuda]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_bf16[dtype1-xpu]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_platform_device[cuda]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_gate_needs_platform_device[xpu]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_interleaved_stays_off_on_xpu
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_half_split_gate.py::test_half_split_dispatches_to_token_kernel
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-eager]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-strided]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-compiled]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[cuda-compiled]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[cuda-strided]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[other-platform]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[rdna4-token]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[rdna4-strided]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-interleaved]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-zero-tokens]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_maca.py::test_half_split_qk_rope_dispatch[maca-fp32]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_qk_norm_rope_uses_torch_npu_fused_primitives_without_mindiesd
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_qk_norm_rope_ignores_installed_mindiesd
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_npu_eagle_receives_original_packed_qkv
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_packed_qkv_fallback[npu-without-eagle]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_npu.py::test_packed_qkv_fallback[non-npu-with-eagle]
+================ 38 passed, 59 deselected, 21 warnings in 0.20s ================
+=== [2] B70 XPU 1-card PR lane pytest (-m "core_model and not omni and xpu and B60 and cards_1", head=ed67a075468c23390e8f58c1df525b72e703ba8e) ===
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.1.0, pluggy-1.6.0 -- /opt/venv/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /tmp/pr13514_verify/head
+configfile: pyproject.toml
+plugins: cov-6.3.0, huggingface_hub-2.8.0, mock-3.14.0, xdist-3.8.0, typeguard-4.7.0, hydra-core-1.3.8, shard-0.1.2, anyio-4.14.2, schemathesis-4.34.4, forked-1.7.5, rerunfailures-16.6, timeout-2.4.0, hypothesis-6.165.10, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 53 items / 39 deselected / 14 selected
+Running 14 items in this shard: tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1-56-56], tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1-14-7], tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[257-56-56], tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[257-14-7], tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1024-56-56], tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1024-14-7], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[1-56-table_dtype0], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[1-56-table_dtype1], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[515-56-table_dtype0], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[515-56-table_dtype1], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[2048-7-table_dtype0], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[2048-7-table_dtype1], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[300-13-table_dtype0], tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[300-13-table_dtype1]
+
+tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1-56-56] PASSED [  7%]
+tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1-14-7] PASSED [ 14%]
+tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[257-56-56] PASSED [ 21%]
+tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[257-14-7] PASSED [ 28%]
+tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1024-56-56] PASSED [ 35%]
+tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1024-14-7] PASSED [ 42%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[1-56-table_dtype0] PASSED [ 50%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[1-56-table_dtype1] PASSED [ 57%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[515-56-table_dtype0] PASSED [ 64%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[515-56-table_dtype1] PASSED [ 71%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[2048-7-table_dtype0] PASSED [ 78%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[2048-7-table_dtype1] PASSED [ 85%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[300-13-table_dtype0] PASSED [ 92%]
+tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[300-13-table_dtype1] PASSED [100%]
+
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:496
+  <frozen importlib._bootstrap>:496: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:496
+  <frozen importlib._bootstrap>:496: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+vllm_omni/__init__.py:22
+  /tmp/pr13514_verify/head/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+  This typically happens in development mode before building.
+  Using fallback version 'dev'.
+    from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+
+../../../opt/venv/lib/python3.14/site-packages/torch/jit/_script.py:1485
+  /opt/venv/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+___________ test_fused_qk_norm_rope_matches_bf16_reference[1-56-56] ____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_qk_norm_rope_matches_bf16_reference[1-56-56]
+____________ test_fused_qk_norm_rope_matches_bf16_reference[1-14-7] ____________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_qk_norm_rope_matches_bf16_reference[1-14-7]
+__________ test_fused_qk_norm_rope_matches_bf16_reference[257-56-56] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_qk_norm_rope_matches_bf16_reference[257-56-56]
+___________ test_fused_qk_norm_rope_matches_bf16_reference[257-14-7] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_qk_norm_rope_matches_bf16_reference[257-14-7]
+__________ test_fused_qk_norm_rope_matches_bf16_reference[1024-56-56] __________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_qk_norm_rope_matches_bf16_reference[1024-56-56]
+__________ test_fused_qk_norm_rope_matches_bf16_reference[1024-14-7] ___________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_fused_qk_norm_rope_matches_bf16_reference[1024-14-7]
+_________ test_token_path_matches_per_tensor_kernel[1-56-table_dtype0] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[1-56-table_dtype0]
+_________ test_token_path_matches_per_tensor_kernel[1-56-table_dtype1] _________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[1-56-table_dtype1]
+________ test_token_path_matches_per_tensor_kernel[515-56-table_dtype0] ________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[515-56-table_dtype0]
+________ test_token_path_matches_per_tensor_kernel[515-56-table_dtype1] ________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[515-56-table_dtype1]
+________ test_token_path_matches_per_tensor_kernel[2048-7-table_dtype0] ________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[2048-7-table_dtype0]
+________ test_token_path_matches_per_tensor_kernel[2048-7-table_dtype1] ________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[2048-7-table_dtype1]
+________ test_token_path_matches_per_tensor_kernel[300-13-table_dtype0] ________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[300-13-table_dtype0]
+________ test_token_path_matches_per_tensor_kernel[300-13-table_dtype1] ________
+---------------------------- Captured stdout setup -----------------------------
+--- Running test: test_token_path_matches_per_tensor_kernel[300-13-table_dtype1]
+--- Running Summary
+=========================== short test summary info ============================
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1-56-56]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1-14-7]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[257-56-56]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[257-14-7]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1024-56-56]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope.py::test_fused_qk_norm_rope_matches_bf16_reference[1024-14-7]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[1-56-table_dtype0]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[1-56-table_dtype1]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[515-56-table_dtype0]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[515-56-table_dtype1]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[2048-7-table_dtype0]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[2048-7-table_dtype1]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[300-13-table_dtype0]
+PASSED tests/diffusion/layers/test_fused_qk_norm_rope_token_path.py::test_token_path_matches_per_tensor_kernel[300-13-table_dtype1]
+================ 14 passed, 39 deselected, 4 warnings in 3.89s =================

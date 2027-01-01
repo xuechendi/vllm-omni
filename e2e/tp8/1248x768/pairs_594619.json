@@ -1,0 +1,14 @@
+{
+ "pr_vs_mainA": {
+  "lpips": 0.0639,
+  "psnr": 29.25,
+  "audio_spec_cos": 0.9988,
+  "audio_rms_ratio": 1.0031
+ },
+ "pr_vs_mainB": {
+  "lpips": 0.0781,
+  "psnr": 27.39,
+  "audio_spec_cos": 0.995,
+  "audio_rms_ratio": 0.9353
+ }
+}

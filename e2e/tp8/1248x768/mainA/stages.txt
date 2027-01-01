@@ -1,0 +1,16 @@
+Pipeline.video_vae.decode_chunks took 4.671872s
+Pipeline.video_vae.decode_chunks took 4.671872s
+Pipeline.video_vae.decode_chunks took 4.671881s
+Pipeline.video_vae.decode_chunks took 4.671801s
+Pipeline.video_vae.decode_chunks took 4.671884s
+Pipeline.video_vae.decode_chunks took 4.671998s
+Pipeline.video_vae.decode_chunks took 4.671993s
+Pipeline.forward took 316.432247s
+Pipeline.forward took 316.434045s
+Pipeline.forward took 316.431481s
+Pipeline.forward took 316.432130s
+Pipeline.forward took 316.433425s
+Pipeline.forward took 316.434227s
+Pipeline.forward took 316.432269s
+Pipeline.video_vae.decode_chunks took 4.610491s
+Pipeline.forward took 316.855077s

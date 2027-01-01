@@ -1,0 +1,26 @@
+{
+ "prfused_vs_fp32": {
+  "lpips": 0.0684,
+  "psnr": 28.55,
+  "audio_spec_cos": 0.9995,
+  "audio_rms_ratio": 0.9905
+ },
+ "preager_vs_fp32": {
+  "lpips": 0.0621,
+  "psnr": 29.49,
+  "audio_spec_cos": 0.9996,
+  "audio_rms_ratio": 1.0085
+ },
+ "mainA_vs_fp32": {
+  "lpips": 0.0719,
+  "psnr": 28.08,
+  "audio_spec_cos": 0.9988,
+  "audio_rms_ratio": 1.0118
+ },
+ "mainB_vs_fp32": {
+  "lpips": 0.0642,
+  "psnr": 28.92,
+  "audio_spec_cos": 0.9996,
+  "audio_rms_ratio": 1.0107
+ }
+}

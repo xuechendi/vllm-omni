@@ -1,0 +1,20 @@
+{
+ "noise": {
+  "lpips": 0.0605,
+  "psnr": 27.37,
+  "audio_spec_cos": 0.9982,
+  "audio_rms_ratio": 0.9882
+ },
+ "pr_vs_mainA": {
+  "lpips": 0.0381,
+  "psnr": 31.28,
+  "audio_spec_cos": 0.9992,
+  "audio_rms_ratio": 1.0037
+ },
+ "pr_vs_mainB": {
+  "lpips": 0.0543,
+  "psnr": 27.66,
+  "audio_spec_cos": 0.9991,
+  "audio_rms_ratio": 1.0156
+ }
+}

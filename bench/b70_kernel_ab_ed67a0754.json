@@ -1,0 +1,450 @@
+{
+  "base": {
+    "label": "base",
+    "sha": "5fc612b97b3325c03ff626e102e6ac5719c8427a",
+    "device_name": "Intel(R) Arc(TM) Pro B70 Graphics",
+    "torch_version": "2.15.0+xpu",
+    "triton_version": "3.9.0",
+    "vllm_version": "0.36.0",
+    "python_version": "3.14.11",
+    "cases": {
+      "h3_864x480_mha_1992x56": {
+        "shape": {
+          "tokens": 1992,
+          "q_heads": 56,
+          "kv_heads": 56,
+          "head_dim": 128,
+          "rotary_dim": 96
+        },
+        "available_interleaved_false": false,
+        "dispatch_fused": false,
+        "token_kernel_supported": true,
+        "public_op": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 2127.66,
+            "p50_us": 2127.52,
+            "p95_us": 2129.21,
+            "p99_us": 2131.1,
+            "std_us": 1.01,
+            "iqr_us": 0.88,
+            "min_us": 2125.95,
+            "max_us": 2132.6
+          },
+          "host_sync": {
+            "mean_us": 2144.83,
+            "p50_us": 2144.61,
+            "p95_us": 2155.38,
+            "p99_us": 2158.33,
+            "std_us": 7.82,
+            "iqr_us": 13.64,
+            "min_us": 2129.95,
+            "max_us": 2169.68
+          },
+          "peak_alloc_delta_mib": 130.895,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.051164,
+          "mean_abs_err_vs_fp32": 0.001904
+        }
+      },
+      "h3_1248x768_mha_8592x56": {
+        "shape": {
+          "tokens": 8592,
+          "q_heads": 56,
+          "kv_heads": 56,
+          "head_dim": 128,
+          "rotary_dim": 96
+        },
+        "available_interleaved_false": false,
+        "dispatch_fused": false,
+        "token_kernel_supported": true,
+        "public_op": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 9284.71,
+            "p50_us": 9284.8,
+            "p95_us": 9288.33,
+            "p99_us": 9289.51,
+            "std_us": 2.64,
+            "iqr_us": 3.86,
+            "min_us": 9276.92,
+            "max_us": 9291.78
+          },
+          "host_sync": {
+            "mean_us": 9303.44,
+            "p50_us": 9303.81,
+            "p95_us": 9335.45,
+            "p99_us": 9348.43,
+            "std_us": 18.67,
+            "iqr_us": 22.65,
+            "min_us": 9252.22,
+            "max_us": 9360.35
+          },
+          "peak_alloc_delta_mib": 557.977,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.053472,
+          "mean_abs_err_vs_fp32": 0.00195
+        }
+      },
+      "h3_1248x768_gqa_8592x56_7": {
+        "shape": {
+          "tokens": 8592,
+          "q_heads": 56,
+          "kv_heads": 7,
+          "head_dim": 128,
+          "rotary_dim": 96
+        },
+        "available_interleaved_false": false,
+        "dispatch_fused": false,
+        "token_kernel_supported": false,
+        "public_op": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 5088.57,
+            "p50_us": 5088.72,
+            "p95_us": 5091.81,
+            "p99_us": 5092.76,
+            "std_us": 2.15,
+            "iqr_us": 3.25,
+            "min_us": 5083.24,
+            "max_us": 5094.71
+          },
+          "host_sync": {
+            "mean_us": 5106.91,
+            "p50_us": 5105.86,
+            "p95_us": 5126.82,
+            "p99_us": 5138.47,
+            "std_us": 14.18,
+            "iqr_us": 19.16,
+            "min_us": 5068.72,
+            "max_us": 5162.01
+          },
+          "peak_alloc_delta_mib": 337.723,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.05128,
+          "mean_abs_err_vs_fp32": 0.001859
+        }
+      }
+    }
+  },
+  "head": {
+    "label": "head",
+    "sha": "ed67a075468c23390e8f58c1df525b72e703ba8e",
+    "device_name": "Intel(R) Arc(TM) Pro B70 Graphics",
+    "torch_version": "2.15.0+xpu",
+    "triton_version": "3.9.0",
+    "vllm_version": "0.36.0",
+    "python_version": "3.14.11",
+    "cases": {
+      "h3_864x480_mha_1992x56": {
+        "shape": {
+          "tokens": 1992,
+          "q_heads": 56,
+          "kv_heads": 56,
+          "head_dim": 128,
+          "rotary_dim": 96
+        },
+        "available_interleaved_false": true,
+        "dispatch_fused": true,
+        "token_kernel_supported": true,
+        "public_op": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 229.1,
+            "p50_us": 227.88,
+            "p95_us": 228.29,
+            "p99_us": 234.65,
+            "std_us": 14.63,
+            "iqr_us": 1.01,
+            "min_us": 226.67,
+            "max_us": 373.73
+          },
+          "host_sync": {
+            "mean_us": 271.58,
+            "p50_us": 271.19,
+            "p95_us": 275.35,
+            "p99_us": 281.97,
+            "std_us": 3.97,
+            "iqr_us": 4.55,
+            "min_us": 267.08,
+            "max_us": 300.31
+          },
+          "peak_alloc_delta_mib": 54.469,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.038166,
+          "mean_abs_err_vs_fp32": 0.001662
+        },
+        "same_tree_eager": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 2141.38,
+            "p50_us": 2141.23,
+            "p95_us": 2143.76,
+            "p99_us": 2144.47,
+            "std_us": 1.29,
+            "iqr_us": 0.99,
+            "min_us": 2139.14,
+            "max_us": 2149.66
+          },
+          "host_sync": {
+            "mean_us": 2155.17,
+            "p50_us": 2155.79,
+            "p95_us": 2162.62,
+            "p99_us": 2166.81,
+            "std_us": 5.25,
+            "iqr_us": 6.81,
+            "min_us": 2142.13,
+            "max_us": 2168.15
+          },
+          "peak_alloc_delta_mib": 129.363,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.051164,
+          "mean_abs_err_vs_fp32": 0.001904
+        },
+        "per_tensor_triton": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 243.16,
+            "p50_us": 243.06,
+            "p95_us": 244.19,
+            "p99_us": 244.51,
+            "std_us": 0.59,
+            "iqr_us": 0.73,
+            "min_us": 242.19,
+            "max_us": 244.57
+          },
+          "host_sync": {
+            "mean_us": 269.78,
+            "p50_us": 267.85,
+            "p95_us": 285.37,
+            "p99_us": 289.16,
+            "std_us": 5.67,
+            "iqr_us": 2.37,
+            "min_us": 264.76,
+            "max_us": 291.38
+          },
+          "peak_alloc_delta_mib": 54.469,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.038166,
+          "mean_abs_err_vs_fp32": 0.001662,
+          "bitwise_equal_bf16_table": true,
+          "bitwise_equal_fp32_table": true
+        }
+      },
+      "h3_1248x768_mha_8592x56": {
+        "shape": {
+          "tokens": 8592,
+          "q_heads": 56,
+          "kv_heads": 56,
+          "head_dim": 128,
+          "rotary_dim": 96
+        },
+        "available_interleaved_false": true,
+        "dispatch_fused": true,
+        "token_kernel_supported": true,
+        "public_op": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 954.18,
+            "p50_us": 954.25,
+            "p95_us": 955.45,
+            "p99_us": 956.06,
+            "std_us": 0.89,
+            "iqr_us": 0.83,
+            "min_us": 951.84,
+            "max_us": 956.99
+          },
+          "host_sync": {
+            "mean_us": 998.24,
+            "p50_us": 996.73,
+            "p95_us": 1010.5,
+            "p99_us": 1017.11,
+            "std_us": 5.95,
+            "iqr_us": 4.66,
+            "min_us": 990.34,
+            "max_us": 1027.84
+          },
+          "peak_alloc_delta_mib": 234.938,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.039858,
+          "mean_abs_err_vs_fp32": 0.001698
+        },
+        "same_tree_eager": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 9285.91,
+            "p50_us": 9285.56,
+            "p95_us": 9291.14,
+            "p99_us": 9292.66,
+            "std_us": 3.04,
+            "iqr_us": 4.57,
+            "min_us": 9279.76,
+            "max_us": 9293.38
+          },
+          "host_sync": {
+            "mean_us": 9319.81,
+            "p50_us": 9300.73,
+            "p95_us": 9348.47,
+            "p99_us": 9473.54,
+            "std_us": 166.98,
+            "iqr_us": 21.07,
+            "min_us": 9265.94,
+            "max_us": 10953.31
+          },
+          "peak_alloc_delta_mib": 557.977,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.053472,
+          "mean_abs_err_vs_fp32": 0.00195
+        },
+        "per_tensor_triton": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 1149.59,
+            "p50_us": 1149.79,
+            "p95_us": 1151.24,
+            "p99_us": 1151.65,
+            "std_us": 1.21,
+            "iqr_us": 1.73,
+            "min_us": 1146.82,
+            "max_us": 1151.72
+          },
+          "host_sync": {
+            "mean_us": 1175.5,
+            "p50_us": 1173.69,
+            "p95_us": 1189.14,
+            "p99_us": 1192.1,
+            "std_us": 5.63,
+            "iqr_us": 2.19,
+            "min_us": 1168.24,
+            "max_us": 1195.95
+          },
+          "peak_alloc_delta_mib": 234.938,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.039858,
+          "mean_abs_err_vs_fp32": 0.001698,
+          "bitwise_equal_bf16_table": true,
+          "bitwise_equal_fp32_table": true
+        }
+      },
+      "h3_1248x768_gqa_8592x56_7": {
+        "shape": {
+          "tokens": 8592,
+          "q_heads": 56,
+          "kv_heads": 7,
+          "head_dim": 128,
+          "rotary_dim": 96
+        },
+        "available_interleaved_false": true,
+        "dispatch_fused": true,
+        "token_kernel_supported": false,
+        "public_op": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 649.45,
+            "p50_us": 649.47,
+            "p95_us": 651.07,
+            "p99_us": 651.74,
+            "std_us": 0.89,
+            "iqr_us": 1.08,
+            "min_us": 647.67,
+            "max_us": 651.89
+          },
+          "host_sync": {
+            "mean_us": 693.46,
+            "p50_us": 691.2,
+            "p95_us": 708.37,
+            "p99_us": 710.8,
+            "std_us": 7.12,
+            "iqr_us": 4.06,
+            "min_us": 686.96,
+            "max_us": 725.93
+          },
+          "peak_alloc_delta_mib": 132.152,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.039975,
+          "mean_abs_err_vs_fp32": 0.001622
+        },
+        "same_tree_eager": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 5100.41,
+            "p50_us": 5100.67,
+            "p95_us": 5103.72,
+            "p99_us": 5104.06,
+            "std_us": 1.92,
+            "iqr_us": 2.34,
+            "min_us": 5094.85,
+            "max_us": 5105.47
+          },
+          "host_sync": {
+            "mean_us": 5112.69,
+            "p50_us": 5111.16,
+            "p95_us": 5129.02,
+            "p99_us": 5137.19,
+            "std_us": 10.99,
+            "iqr_us": 15.71,
+            "min_us": 5090.06,
+            "max_us": 5142.09
+          },
+          "peak_alloc_delta_mib": 337.723,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.05128,
+          "mean_abs_err_vs_fp32": 0.001859
+        },
+        "per_tensor_triton": {
+          "warmup": 50,
+          "repeats": 100,
+          "burst": 32,
+          "pipelined": {
+            "mean_us": 648.12,
+            "p50_us": 647.44,
+            "p95_us": 649.2,
+            "p99_us": 667.2,
+            "std_us": 3.51,
+            "iqr_us": 1.16,
+            "min_us": 646.4,
+            "max_us": 675.21
+          },
+          "host_sync": {
+            "mean_us": 675.63,
+            "p50_us": 673.14,
+            "p95_us": 690.23,
+            "p99_us": 694.68,
+            "std_us": 13.76,
+            "iqr_us": 2.31,
+            "min_us": 668.66,
+            "max_us": 800.8
+          },
+          "peak_alloc_delta_mib": 132.152,
+          "non_finite": 0,
+          "max_abs_err_vs_fp32": 0.039975,
+          "mean_abs_err_vs_fp32": 0.001622,
+          "bitwise_equal_bf16_table": true,
+          "bitwise_equal_fp32_table": true
+        }
+      }
+    }
+  }
+}

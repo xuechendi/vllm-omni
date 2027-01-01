@@ -1,0 +1,43 @@
+=== Single-Card Intel Arc Pro B70 Q/K RMSNorm + RoPE A/B Microbenchmark ===
+Device: Intel(R) Arc(TM) Pro B70 Graphics (ZE_AFFINITY_MASK=0)
+Stack: torch 2.15.0+xpu, triton 3.9.0, vllm 0.36.0, Python 3.14.11
+Base SHA: 5fc612b97b3325c03ff626e102e6ac5719c8427a
+Head SHA: ed67a075468c23390e8f58c1df525b72e703ba8e
+Protocol: warmup=50, repeats=100 (pipelined=32 calls/sync; host_sync=1 call/sync), bf16 activations/weights/table, eps=1e-06
+
+[h3_864x480_mha_1992x56] shape={'tokens': 1992, 'q_heads': 56, 'kv_heads': 56, 'head_dim': 128, 'rotary_dim': 96}
+  base (5fc612b97, fused=False -> eager):
+    pipelined (32/sync): mean=2127.66 us, p50=2127.52 us, p95=2129.21 us, std=1.01 us, iqr=0.88 us
+    host_sync  (1/sync): mean=2144.83 us, p50=2144.61 us, p95=2155.38 us, std=7.82 us, iqr=13.64 us
+    peak_alloc_delta=130.895 MiB | err_vs_fp32(max=0.051164, mean=0.001904, nonfinite=0)
+  head (ed67a0754, fused=True, token_kernel=True):
+    pipelined (32/sync): mean=229.10 us, p50=227.88 us, p95=228.29 us, std=14.63 us, iqr=1.01 us (-89.2%, 9.29x vs base)
+    host_sync  (1/sync): mean=271.58 us, p50=271.19 us, p95=275.35 us, std=3.97 us, iqr=4.55 us
+    peak_alloc_delta=54.469 MiB | err_vs_fp32(max=0.038166, mean=0.001662, nonfinite=0)
+  head same-tree eager pipelined: mean=2141.38 us, p50=2141.23 us, p95=2143.76 us, std=1.29 us, iqr=0.99 us
+  head per-tensor triton pipelined: mean=243.16 us, p50=243.06 us, p95=244.19 us, std=0.59 us, iqr=0.73 us (public op vs per-tensor: -5.8%) | bitwise_equal(bf16_table=True, fp32_table=True)
+
+[h3_1248x768_mha_8592x56] shape={'tokens': 8592, 'q_heads': 56, 'kv_heads': 56, 'head_dim': 128, 'rotary_dim': 96}
+  base (5fc612b97, fused=False -> eager):
+    pipelined (32/sync): mean=9284.71 us, p50=9284.80 us, p95=9288.33 us, std=2.64 us, iqr=3.86 us
+    host_sync  (1/sync): mean=9303.44 us, p50=9303.81 us, p95=9335.45 us, std=18.67 us, iqr=22.65 us
+    peak_alloc_delta=557.977 MiB | err_vs_fp32(max=0.053472, mean=0.00195, nonfinite=0)
+  head (ed67a0754, fused=True, token_kernel=True):
+    pipelined (32/sync): mean=954.18 us, p50=954.25 us, p95=955.45 us, std=0.89 us, iqr=0.83 us (-89.7%, 9.73x vs base)
+    host_sync  (1/sync): mean=998.24 us, p50=996.73 us, p95=1010.50 us, std=5.95 us, iqr=4.66 us
+    peak_alloc_delta=234.938 MiB | err_vs_fp32(max=0.039858, mean=0.001698, nonfinite=0)
+  head same-tree eager pipelined: mean=9285.91 us, p50=9285.56 us, p95=9291.14 us, std=3.04 us, iqr=4.57 us
+  head per-tensor triton pipelined: mean=1149.59 us, p50=1149.79 us, p95=1151.24 us, std=1.21 us, iqr=1.73 us (public op vs per-tensor: -17.0%) | bitwise_equal(bf16_table=True, fp32_table=True)
+
+[h3_1248x768_gqa_8592x56_7] shape={'tokens': 8592, 'q_heads': 56, 'kv_heads': 7, 'head_dim': 128, 'rotary_dim': 96}
+  base (5fc612b97, fused=False -> eager):
+    pipelined (32/sync): mean=5088.57 us, p50=5088.72 us, p95=5091.81 us, std=2.15 us, iqr=3.25 us
+    host_sync  (1/sync): mean=5106.91 us, p50=5105.86 us, p95=5126.82 us, std=14.18 us, iqr=19.16 us
+    peak_alloc_delta=337.723 MiB | err_vs_fp32(max=0.05128, mean=0.001859, nonfinite=0)
+  head (ed67a0754, fused=True, token_kernel=False):
+    pipelined (32/sync): mean=649.45 us, p50=649.47 us, p95=651.07 us, std=0.89 us, iqr=1.08 us (-87.2%, 7.84x vs base)
+    host_sync  (1/sync): mean=693.46 us, p50=691.20 us, p95=708.37 us, std=7.12 us, iqr=4.06 us
+    peak_alloc_delta=132.152 MiB | err_vs_fp32(max=0.039975, mean=0.001622, nonfinite=0)
+  head same-tree eager pipelined: mean=5100.41 us, p50=5100.67 us, p95=5103.72 us, std=1.92 us, iqr=2.34 us
+  head per-tensor triton pipelined: mean=648.12 us, p50=647.44 us, p95=649.20 us, std=3.51 us, iqr=1.16 us (public op vs per-tensor: +0.2%) | bitwise_equal(bf16_table=True, fp32_table=True)
+

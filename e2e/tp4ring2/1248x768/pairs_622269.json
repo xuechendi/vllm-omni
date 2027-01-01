@@ -1,0 +1,26 @@
+{
+ "prc_vs_mainA": {
+  "lpips": 0.0466,
+  "psnr": 30.76,
+  "audio_spec_cos": 0.9981,
+  "audio_rms_ratio": 0.9824
+ },
+ "prc_vs_mainB": {
+  "lpips": 0.0579,
+  "psnr": 28.98,
+  "audio_spec_cos": 0.9991,
+  "audio_rms_ratio": 0.9834
+ },
+ "prc_vs_fp32": {
+  "lpips": 0.0555,
+  "psnr": 29.97,
+  "audio_spec_cos": 0.9994,
+  "audio_rms_ratio": 0.994
+ },
+ "prc_vs_prprobe": {
+  "lpips": 0.0581,
+  "psnr": 28.87,
+  "audio_spec_cos": 0.9995,
+  "audio_rms_ratio": 1.0036
+ }
+}

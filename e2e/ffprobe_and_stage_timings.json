@@ -1,0 +1,160 @@
+{
+  "workload": {
+    "model": "MiniMaxAI/MiniMax-H3 (FL2VA, task=t2va)",
+    "frames": 124,
+    "fps": 24,
+    "steps": 50,
+    "flow_shift": 12,
+    "audio_flow_shift": 3.0,
+    "seed": 42,
+    "hardware": "8x Intel Arc Pro B70 Graphics (32 GiB each)",
+    "stack": "chendixu/vllm-omni-xpu:v036main (vLLM 0.36.0, torch 2.15.0+xpu, triton 3.9.0+xpu, Python 3.14.11)",
+    "model_load_memory_gib_per_rank_tp8": 20.5358
+  },
+  "runs": {
+    "tp8/864x480/mainA": {
+      "sha256": "63a27fceacc700c35c88b8cdcd986b0444783be153afa37b99e71dba2715abf6",
+      "bytes": 3450058,
+      "video": {"codec": "h264", "width": 864, "height": 480, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 129.268025,
+        "Pipeline.forward": 129.119297,
+        "Pipeline.encode_prompt": 5.0633,
+        "Pipeline.diffuse": 118.234913,
+        "Pipeline.video_vae.decode_chunks": 2.689693,
+        "Pipeline._decode_video_to_mp4": 2.9452,
+        "Pipeline.audio_vae.decode_latent": 2.7875,
+        "Pipeline._encode_local_media": 0.017
+      }
+    },
+    "tp8/864x480/mainB": {
+      "sha256": "b02f5863d48db03cf6528957446a7639c575827ef5a78deb5f1b00f773e5cc02",
+      "bytes": 3426664,
+      "video": {"codec": "h264", "width": 864, "height": 480, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 128.227769,
+        "Pipeline.forward": 128.090521,
+        "Pipeline.encode_prompt": 4.4539,
+        "Pipeline.diffuse": 117.848032,
+        "Pipeline.video_vae.decode_chunks": 2.599648,
+        "Pipeline._decode_video_to_mp4": 2.855,
+        "Pipeline.audio_vae.decode_latent": 2.8434,
+        "Pipeline._encode_local_media": 0.017
+      }
+    },
+    "tp8/864x480/pr": {
+      "sha256": "332e9894fba4cd8e279fe3eca69aab6a746436200207d4084ebf8a72a021fb09",
+      "bytes": 3470896,
+      "video": {"codec": "h264", "width": 864, "height": 480, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 126.085965,
+        "Pipeline.forward": 125.935248,
+        "Pipeline.encode_prompt": 5.2078,
+        "Pipeline.diffuse": 114.773754,
+        "Pipeline.video_vae.decode_chunks": 2.717878,
+        "Pipeline._decode_video_to_mp4": 2.9724,
+        "Pipeline.audio_vae.decode_latent": 2.8821,
+        "Pipeline._encode_local_media": 0.0148
+      }
+    },
+    "tp8/1248x768/mainA": {
+      "sha256": "bc521334bc08136448078bc2d658cdb696b1a1c5e601d09ef3c10a5e5d20a022",
+      "bytes": 6245106,
+      "video": {"codec": "h264", "width": 1248, "height": 768, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 317.039847,
+        "Pipeline.forward": 316.855077,
+        "Pipeline.encode_prompt": 5.356,
+        "Pipeline.diffuse": 303.585473,
+        "Pipeline.video_vae.decode_chunks": 4.671998,
+        "Pipeline._decode_video_to_mp4": 5.0734,
+        "Pipeline.audio_vae.decode_latent": 2.7321,
+        "Pipeline._encode_local_media": 0.0234
+      }
+    },
+    "tp8/1248x768/mainB": {
+      "sha256": "424882578b7c4ab67e0acac08dae7333c8ee60aaf265b893e5aedae6022eee3b",
+      "bytes": 6237340,
+      "video": {"codec": "h264", "width": 1248, "height": 768, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 317.276249,
+        "Pipeline.forward": 317.105217,
+        "Pipeline.encode_prompt": 5.0602,
+        "Pipeline.diffuse": 303.861856,
+        "Pipeline.video_vae.decode_chunks": 4.774145,
+        "Pipeline._decode_video_to_mp4": 5.1349,
+        "Pipeline.audio_vae.decode_latent": 2.9572,
+        "Pipeline._encode_local_media": 0.0207
+      }
+    },
+    "tp8/1248x768/pr": {
+      "sha256": "d9dbca93792b434d1b53ee267fa665814b3144c2f0115903c07e3e67e93629d6",
+      "bytes": 6220263,
+      "video": {"codec": "h264", "width": 1248, "height": 768, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 308.662766,
+        "Pipeline.forward": 308.492291,
+        "Pipeline.encode_prompt": 5.5834,
+        "Pipeline.diffuse": 295.082715,
+        "Pipeline.video_vae.decode_chunks": 4.701404,
+        "Pipeline._decode_video_to_mp4": 5.0651,
+        "Pipeline.audio_vae.decode_latent": 2.6569,
+        "Pipeline._encode_local_media": 0.0243
+      }
+    },
+    "tp4ring2/1248x768/pr_clean": {
+      "sha256": "5a3512eb598adda0c8083c2a2316a1e49cad6ac969aa3482165ac83808385431",
+      "bytes": 6234768,
+      "video": {"codec": "h264", "width": 1248, "height": 768, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 370.083339,
+        "Pipeline.forward": 369.908682,
+        "Pipeline.encode_prompt": 9.5222,
+        "Pipeline.diffuse": 352.170242,
+        "Pipeline.video_vae.decode_chunks": 4.906648,
+        "Pipeline._decode_video_to_mp4": 5.3094,
+        "Pipeline.audio_vae.decode_latent": 2.8018,
+        "Pipeline._encode_local_media": 0.0059
+      }
+    },
+    "tp4ring2/1248x768/pr_eager": {
+      "sha256": "21d84324122688d628c2e8dd53c561fec022474d02a81683ca20eae3c1dbf853",
+      "bytes": 6228356,
+      "video": {"codec": "h264", "width": 1248, "height": 768, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 379.506053,
+        "Pipeline.forward": 379.344657,
+        "Pipeline.encode_prompt": 9.3281,
+        "Pipeline.diffuse": 361.90795,
+        "Pipeline.video_vae.decode_chunks": 4.875746,
+        "Pipeline._decode_video_to_mp4": 5.238,
+        "Pipeline.audio_vae.decode_latent": 2.7692,
+        "Pipeline._encode_local_media": 0.0066
+      }
+    },
+    "tp4ring2/1248x768/pr_fp32": {
+      "sha256": "8579c0850c0840601119f313d8d490afd44f998ef2733ee1fbd9440e221e1927",
+      "bytes": 6216717,
+      "video": {"codec": "h264", "width": 1248, "height": 768, "fps": "24/1", "nb_frames": 124, "duration_s": 5.166667},
+      "audio": {"codec": "aac", "sample_rate": 32000, "channels": 2, "nb_frames": 163, "duration_s": 5.175},
+      "timings_max_over_8_ranks_s": {
+        "e2e_http": 387.754688,
+        "Pipeline.forward": 387.552077,
+        "Pipeline.encode_prompt": 8.7592,
+        "Pipeline.diffuse": 370.553855,
+        "Pipeline.video_vae.decode_chunks": 4.83844,
+        "Pipeline._decode_video_to_mp4": 5.1915,
+        "Pipeline.audio_vae.decode_latent": 2.9297,
+        "Pipeline._encode_local_media": 0.0054
+      }
+    }
+  }
+}
